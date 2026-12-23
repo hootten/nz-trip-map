@@ -235,6 +235,15 @@
             color: #92400e;
         }
         
+        .day-stay.booked {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .day-stay.booked .stay-badge {
+            background: #16a34a;
+        }
+        
         .stay-badge {
             display: inline-block;
             margin-left: 6px;
@@ -965,7 +974,7 @@
                 {date: "Feb 23", location: "Mt Sunday (Edoras)", description: "The Tussock Run - 1.5hr fast-hike to Golden Hall summit", markerIndex: 2, drive_miles: 45, drive_hrs: 1.0, details: "Drive to Mt. Sunday. Enjoy a light, scenic 1.5-hour fast-hike to the summit where the Golden Hall of Meduseld sat. Smooth, easy footing.", stay: "Back to the Tekapo / Pukaki area - freedom camp at a self-contained site (CamperMate)"},
                 {date: "Feb 24", location: "Mt Cook Village", description: "Hooker Valley Track (10km flat) - Jaw-dropping alpine views", markerIndex: 3, drive_miles: 35, drive_hrs: 0.75, details: "Drive to Mt. Cook Village. Walk the Hooker Valley Track (10km). Entirely flat on premium boardwalks, providing jaw-dropping alpine face views with zero joint strain.", stay: "White Horse Hill DOC campsite, Mt Cook (cheap, first-come)"},
                 {date: "Feb 25-26", location: "Lake Tekapo", description: "Hydrate & Relax - Foam rolling, short 20min flat jogs", markerIndex: 4, drive_miles: 35, drive_hrs: 0.75, details: "Head back toward Christchurch. Spend these days relaxing by the lakes, foam rolling, and keeping your legs loose with short 20-minute flat jogs.", stay: "Feb 25: Lake Tekapo holiday park - shower & laundry stop (book the day before). Feb 26: freedom camp in the Tekapo / Pukaki area."},
-                {date: "Feb 27", location: "Christchurch", description: "Carbo-Loading - Collect race bib, prep gear", markerIndex: 5, drive_miles: 140, drive_hrs: 3.0, details: "<strong>⏰ Leave Tekapo by 7:30am.</strong> Race packs can't be collected on race day - collection closes at <strong>12 noon today</strong> at Fitness NZ, 485 Papanui Road (Sat hours 9am-12 noon). Drive straight there (~3 hrs), then check in at the holiday park nearby in Papanui. Prep your gear and load up on clean carbs.", stay: "Christchurch Top 10 Holiday Park, Papanui - race eve, close to bib collection, ~15-20 min to the race start", stayBook: true},
+                {date: "Feb 27", location: "Christchurch", description: "Carbo-Loading - Collect race bib, prep gear", markerIndex: 5, drive_miles: 140, drive_hrs: 3.0, details: "<strong>⏰ Leave Tekapo by 7:30am.</strong> Race packs can't be collected on race day - collection closes at <strong>12 noon today</strong> at Fitness NZ, 485 Papanui Road (Sat hours 9am-12 noon). Drive straight there (~3 hrs). North South Holiday Park is ~8 min away (check-in from 2pm), so grab lunch first. Prep your gear and load up on clean carbs.", stay: "North South Holiday Park, 530 Sawyers Arms Road, Harewood - powered grass site. ~8 min from bib collection, ~20 min (13.6km) to the race start - leave by 7:30am. Office opens 8:30, so settle anything the evening before.", stayBooked: true},
                 {date: "Feb 28", location: "Christchurch", description: "🏃 RACE DAY - Christchurch Motorway Half Marathon", markerIndex: 5, details: "Start/finish at Canterbury Agricultural Park, Curletts Road, Hillmorton. Runners start 9:00am - drive over and aim to park by 8:00-8:15 (bag drop at race HQ). Run the Christchurch Motorway Half Marathon. Ultra-flat and fast. Use this to benchmark your 3:30 Manchester pacing (Target: ~1:39:00).", stay: "Drive south after the race and freedom camp en route (e.g. Timaru / Oamaru area via CamperMate) to break up the long drive to Te Anau"}
             ],
             2: [
@@ -1041,12 +1050,12 @@
                     // Where to sleep tonight (booked or turn-up plan)
                     if (day.stay) {
                         var dayStay = document.createElement('div');
-                        dayStay.className = 'day-stay' + (day.stayBook ? ' prebook' : '');
+                        dayStay.className = 'day-stay' + (day.stayBooked ? ' booked' : day.stayBook ? ' prebook' : '');
                         dayStay.textContent = '🛏️ Accom: ' + day.stay;
-                        if (day.stayBook) {
+                        if (day.stayBook || day.stayBooked) {
                             var badge = document.createElement('span');
                             badge.className = 'stay-badge';
-                            badge.textContent = 'PRE-BOOK';
+                            badge.textContent = day.stayBooked ? '✅ BOOKED' : 'PRE-BOOK';
                             dayStay.appendChild(badge);
                         }
                         dayItem.appendChild(dayStay);
@@ -1176,7 +1185,7 @@
             {date: "Sep 2026", title: "Book Christchurch Airport Hotel", details: "One night for Feb 21 arrival (lands 23:50) - flight arrives too late to safely drive to Tekapo same night. Pick up campervan the next morning instead. ~£90.", id: "chc-hotel", cost: 90},
             {date: "Sep 2026", title: "Book Campervan (Mad Campers - Nomad van) - 20% Deposit", details: "✅ Booked - 28 days, pickup 46B Belfast Road, Belfast, Christchurch. Total cost £2,000; 20% deposit (£400) paid on booking, £1,600 balance due Jan 2027.", id: "campervan", cost: 400},
             {date: "Nov 2026", title: "Book Interislander Ferry", details: "Picton → Wellington (Mar 13, 2027). Northbound Saver fare for solo adult + campervan. ~£180.", id: "ferry", cost: 180},
-            {date: "Dec 2026", title: "Book Christchurch Top 10 Holiday Park, Papanui (Feb 27)", details: "Race eve - guaranteed powered site, shower and a calm evening before the half marathon. Close to bib collection at 485 Papanui Road (closes 12 noon Sat 27th). ~NZ$60.", id: "chc-camp", cost: 30},
+            {date: "Dec 2026", title: "Book North South Holiday Park, Christchurch (Feb 27)", details: "✅ Booked - powered grass site, 1 night, NZ$56.10 paid. 530 Sawyers Arms Road, Harewood. Free cancellation up to 7 days before arrival. ~8 min from bib collection at 485 Papanui Road (closes 12 noon Sat 27th).", id: "chc-camp", cost: 25},
             {date: "Dec 2026", title: "Book Queenstown Holiday Park (Mar 5-7)", details: "3 nights, Fri-Sun, in the busiest town on the route, around the 32km long run. The only place with no realistic free option. ~NZ$70/night. Every other night is freedom camping / DOC sites / a turn-up holiday park - see 'Accom' on each day in the itinerary.", id: "queenstown-camp", cost: 95},
             {date: "Dec 2026", title: "Book Hobbiton Tour", details: "Matamata movie set tour (Mar 20). Mar 20 is a Saturday - weekend morning slots sell out first, so book early. ~£65.", id: "hobbiton", cost: 65},
             {date: "Jan 2027", title: "Pay Campervan Balance (Mad Campers - Nomad van)", details: "Remaining 80% of the £2,000 Mad Campers booking. £400 deposit already paid Sep 2026.", id: "campervan-balance", cost: 1600},
