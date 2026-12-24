@@ -764,6 +764,22 @@
                 font-size: 13px;
             }
         }
+        .popup-photo img {
+            display: block;
+            width: 240px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        
+        .popup-photo .photo-credit {
+            display: block;
+            margin: 3px 0 6px;
+            font-size: 10px;
+            color: #888;
+            text-decoration: none;
+        }
+        
     </style>
 </head>
 <body>
@@ -808,36 +824,36 @@
         var markerElements = [];
 
         var routePoints = [
-            {lat: -43.532, lng: 172.637, name: "Christchurch", date: "Feb 21", activity: "Arrival - Campervan pickup", week: 1, drive_miles: null, drive_hrs: null},
-            {lat: -44.004, lng: 170.477, name: "Lake Tekapo", date: "Feb 21", activity: "Base camp - stunning turquoise waters", week: 1, drive_miles: 140, drive_hrs: 3.0},
-            {lat: -43.404, lng: 170.922, name: "Mt Sunday (Edoras)", date: "Feb 22", activity: "Tussock run - Golden Hall location", week: 1, drive_miles: 45, drive_hrs: 1.0},
-            {lat: -43.734, lng: 170.098, name: "Mt Cook Village", date: "Feb 23", activity: "Hooker Valley Track (10km flat)", week: 1, drive_miles: 35, drive_hrs: 0.75},
-            {lat: -44.004, lng: 170.477, name: "Lake Tekapo", date: "Feb 24-25", activity: "Recovery days - foam rolling & short jogs", week: 1, drive_miles: 35, drive_hrs: 0.75},
-            {lat: -43.532, lng: 172.637, name: "Christchurch", date: "Feb 26-28", activity: "Race prep & Half Marathon", week: 1, drive_miles: 140, drive_hrs: 3.0},
+            {lat: -43.532, lng: 172.637, name: "Christchurch", date: "Feb 21", activity: "Arrival - Campervan pickup", week: 1, drive_miles: null, drive_hrs: null, img: "images/stops/01.jpg", imgCredit: "Photo: Bernard Spragg / CC0", imgSource: "https://commons.wikimedia.org/wiki/File:The_%22Brill%22_Tram_178.New_Regent_St_Christchurch._(11510530335).jpg"},
+            {lat: -44.004, lng: 170.477, name: "Lake Tekapo", date: "Feb 21", activity: "Base camp - stunning turquoise waters", week: 1, drive_miles: 140, drive_hrs: 3.0, img: "images/stops/02.jpg", imgCredit: "Photo: russellstreet / CC BY-SA 2.0", imgSource: "https://commons.wikimedia.org/wiki/File:Church_of_the_Good_Shepherd,_Tekapo_01.jpg"},
+            {lat: -43.404, lng: 170.922, name: "Mt Sunday (Edoras)", date: "Feb 22", activity: "Tussock run - Golden Hall location", week: 1, drive_miles: 45, drive_hrs: 1.0, img: "images/stops/03.jpg", imgCredit: "Photo: Roady NZ & Experience Mid Canterbury / CC BY 4.0", imgSource: "https://commons.wikimedia.org/wiki/File:EMC_Mt_Sunday_007.jpg"},
+            {lat: -43.734, lng: 170.098, name: "Mt Cook Village", date: "Feb 23", activity: "Hooker Valley Track (10km flat)", week: 1, drive_miles: 35, drive_hrs: 0.75, img: "images/stops/04.jpg", imgCredit: "Photo: Pseudopanax / CC BY 3.0", imgSource: "https://commons.wikimedia.org/wiki/File:Stocking_Stream_Shelter_in_Hooker_Valley_in_front_of_Aoraki_Mount_Cook_Range.jpg"},
+            {lat: -44.004, lng: 170.477, name: "Lake Tekapo", date: "Feb 24-25", activity: "Recovery days - foam rolling & short jogs", week: 1, drive_miles: 35, drive_hrs: 0.75, img: "images/stops/05.jpg", imgCredit: "Photo: Hagai Agmon-Snir / CC BY-SA 4.0", imgSource: "https://commons.wikimedia.org/wiki/File:LakeTekapoNov242024_05.jpg"},
+            {lat: -43.532, lng: 172.637, name: "Christchurch", date: "Feb 26-28", activity: "Race prep & Half Marathon", week: 1, drive_miles: 140, drive_hrs: 3.0, img: "images/stops/06.jpg", imgCredit: "Photo: Greg O'Beirne / CC BY-SA 3.0", imgSource: "https://commons.wikimedia.org/wiki/File:AntiguaBoatShedsChristchurch_gobeirne.jpg"},
             
-            {lat: -45.415, lng: 167.718, name: "Te Anau", date: "Mar 1", activity: "Hot tubs & base camp", week: 2, drive_miles: 310, drive_hrs: 5.0},
-            {lat: -44.672, lng: 167.927, name: "Milford Sound", date: "Mar 2 AM", activity: "Fjord cruise - waterfalls", week: 2, drive_miles: 75, drive_hrs: 2.0},
-            {lat: -45.415, lng: 167.718, name: "Te Anau", date: "Mar 2 PM", activity: "Glowworm Caves", week: 2, drive_miles: 75, drive_hrs: 2.0},
-            {lat: -45.032, lng: 168.662, name: "Kepler Track", date: "Mar 3", activity: "River Anduin 12km run", week: 2, drive_miles: 30, drive_hrs: 0.5},
-            {lat: -44.697, lng: 169.137, name: "Wanaka", date: "Mar 4", activity: "Roys Peak (16km/1200m)", week: 2, drive_miles: 75, drive_hrs: 1.5},
-            {lat: -44.848, lng: 168.398, name: "Paradise Forest", date: "Mar 5", activity: "Lothlórien woods walk", week: 2, drive_miles: 35, drive_hrs: 0.75},
-            {lat: -45.031, lng: 168.663, name: "Queenstown", date: "Mar 5-7", activity: "Fergburger, 20-miler, Ben Lomond", week: 2, drive_miles: 30, drive_hrs: 0.5},
+            {lat: -45.415, lng: 167.718, name: "Te Anau", date: "Mar 1", activity: "Lake Te Anau leg soak & base camp", week: 2, drive_miles: 310, drive_hrs: 5.0, img: "images/stops/07.jpg", imgCredit: "Photo: Wikimedia Commons contributor / CC BY 2.5", imgSource: "https://commons.wikimedia.org/wiki/File:On_Lake_Te_Anau.jpg"},
+            {lat: -44.672, lng: 167.927, name: "Milford Sound", date: "Mar 2 AM", activity: "Fjord cruise - waterfalls", week: 2, drive_miles: 75, drive_hrs: 2.0, img: "images/stops/08.jpg", imgCredit: "Photo: Maroš Mráz / CC BY-SA 3.0", imgSource: "https://commons.wikimedia.org/wiki/File:Milford_Sound_(New_Zealand).JPG"},
+            {lat: -45.415, lng: 167.718, name: "Te Anau", date: "Mar 2 PM", activity: "Glowworm Caves", week: 2, drive_miles: 75, drive_hrs: 2.0, img: "images/stops/09.jpg", imgCredit: "Photo: Szilas / CC BY-SA 4.0", imgSource: "https://commons.wikimedia.org/wiki/File:Surroundings_of_the_Te_Anau_Glowworm_Caves_04.jpg"},
+            {lat: -45.032, lng: 168.662, name: "Kepler Track", date: "Mar 3", activity: "River Anduin 12km run", week: 2, drive_miles: 30, drive_hrs: 0.5, img: "images/stops/10.jpg", imgCredit: "Photo: Wikimedia Commons contributor / CC BY-SA 3.0", imgSource: "https://commons.wikimedia.org/wiki/File:Waiau_River.jpg"},
+            {lat: -44.697, lng: 169.137, name: "Wanaka", date: "Mar 4", activity: "Roys Peak (16km/1200m)", week: 2, drive_miles: 75, drive_hrs: 1.5, img: "images/stops/11.jpg", imgCredit: "Photo: Hagai Agmon-Snir / CC BY-SA 4.0", imgSource: "https://commons.wikimedia.org/wiki/File:LakeWanakaNov272024.jpg"},
+            {lat: -44.848, lng: 168.398, name: "Paradise Forest", date: "Mar 5", activity: "Lothlórien woods walk", week: 2, drive_miles: 35, drive_hrs: 0.75, img: "images/stops/12.jpg", imgCredit: "Photo: Brent Trolle / CC BY-SA 4.0", imgSource: "https://commons.wikimedia.org/wiki/File:2021-04-25%E2%80%94Paradise%C2%B7Valley%C2%B7Glenorchy%C2%B7Otago%E2%80%94Brent%C2%B7Trolle.jpg"},
+            {lat: -45.031, lng: 168.663, name: "Queenstown", date: "Mar 5-7", activity: "Fergburger, 20-miler, Ben Lomond", week: 2, drive_miles: 30, drive_hrs: 0.5, img: "images/stops/13.jpg", imgCredit: "Photo: Bernard Spragg / CC0", imgSource: "https://commons.wikimedia.org/wiki/File:Queenstown_1_(8168013172).jpg"},
             
-            {lat: -44.000, lng: 169.250, name: "Haast Pass", date: "Mar 8", activity: "Blue Pools recovery walk", week: 3, drive_miles: 90, drive_hrs: 2.0},
-            {lat: -43.387, lng: 170.183, name: "Franz Josef", date: "Mar 9", activity: "Alex Knob Track (17km)", week: 3, drive_miles: 75, drive_hrs: 1.5},
-            {lat: -42.113, lng: 171.327, name: "Punakaiki", date: "Mar 10", activity: "Pancake Rocks coastal loops", week: 3, drive_miles: 90, drive_hrs: 2.0},
-            {lat: -41.270, lng: 173.284, name: "Nelson", date: "Mar 10", activity: "Rest & refuel", week: 3, drive_miles: 135, drive_hrs: 2.5},
-            {lat: -40.817, lng: 172.964, name: "Abel Tasman", date: "Mar 11", activity: "25km coastal single-track run", week: 3, drive_miles: 35, drive_hrs: 1.0},
-            {lat: -41.270, lng: 173.284, name: "Nelson", date: "Mar 12", activity: "Ring maker visit", week: 3, drive_miles: 35, drive_hrs: 1.0},
-            {lat: -41.244, lng: 173.968, name: "Picton", date: "Mar 13", activity: "1:00pm ferry to the North Island", week: 3, drive_miles: 67, drive_hrs: 2.0},
-            {lat: -41.277, lng: 174.777, name: "Wellington", date: "Mar 13-14", activity: "Ferry arrives 5:30pm - Mt Victoria jog & Weta Workshop tour", week: 3, drive_miles: null, drive_hrs: 4.5},
+            {lat: -44.000, lng: 169.250, name: "Haast Pass", date: "Mar 8", activity: "Blue Pools recovery walk", week: 3, drive_miles: 90, drive_hrs: 2.0, img: "images/stops/14.jpg", imgCredit: "Photo: Mike Dickison / CC BY 4.0", imgSource: "https://commons.wikimedia.org/wiki/File:Blue_Pool_Track_MRD_05.jpg"},
+            {lat: -43.387, lng: 170.183, name: "Franz Josef", date: "Mar 9", activity: "Alex Knob Track (17km)", week: 3, drive_miles: 75, drive_hrs: 1.5, img: "images/stops/15.jpg", imgCredit: "Photo: Jörg Hempel / CC BY-SA 3.0 de", imgSource: "https://commons.wikimedia.org/wiki/File:Franz_josef_Glacier_LC0250.jpg"},
+            {lat: -42.113, lng: 171.327, name: "Punakaiki", date: "Mar 10", activity: "Pancake Rocks coastal loops", week: 3, drive_miles: 90, drive_hrs: 2.0, img: "images/stops/16.jpg", imgCredit: "Photo: W. Bulach / CC BY-SA 4.0", imgSource: "https://commons.wikimedia.org/wiki/File:00_1273_Pancake_Rocks_-_Paparoa-Nationalpark_(New_Zealand).jpg"},
+            {lat: -41.270, lng: 173.284, name: "Nelson", date: "Mar 10", activity: "Rest & refuel", week: 3, drive_miles: 135, drive_hrs: 2.5, img: "images/stops/17.jpg", imgCredit: "Photo: James Wyse / CC BY-SA 2.0", imgSource: "https://commons.wikimedia.org/wiki/File:Tahunanui_Beach_-_4406892213.jpg"},
+            {lat: -40.817, lng: 172.964, name: "Abel Tasman", date: "Mar 11", activity: "25km coastal single-track run", week: 3, drive_miles: 35, drive_hrs: 1.0, img: "images/stops/18.jpg", imgCredit: "Photo: Hagai Agmon-Snir / CC BY-SA 4.0", imgSource: "https://commons.wikimedia.org/wiki/File:AnchorageBayNZDec022024_02.jpg"},
+            {lat: -41.270, lng: 173.284, name: "Nelson", date: "Mar 12", activity: "Ring maker visit", week: 3, drive_miles: 35, drive_hrs: 1.0, img: "images/stops/19.jpg", imgCredit: "Photo: Stug.stug / CC BY-SA 3.0", imgSource: "https://commons.wikimedia.org/wiki/File:Christ_Church_Nelson_01.JPG"},
+            {lat: -41.244, lng: 173.968, name: "Picton", date: "Mar 13", activity: "1:00pm ferry to the North Island", week: 3, drive_miles: 67, drive_hrs: 2.0, img: "images/stops/20.jpg", imgCredit: "Photo: Mr Bullitt / CC BY 2.5", imgSource: "https://commons.wikimedia.org/wiki/File:Picton_New_Zealand.JPG"},
+            {lat: -41.277, lng: 174.777, name: "Wellington", date: "Mar 13-14", activity: "Ferry arrives 5:30pm - Mt Victoria jog & Weta Workshop tour", week: 3, drive_miles: null, drive_hrs: 4.5, img: "images/stops/21.jpg", imgCredit: "Photo: Phillip Capper / CC BY 2.0", imgSource: "https://commons.wikimedia.org/wiki/File:Wellington_Harbour,_New_Zealand,_Nov._2009.jpg"},
             
-            {lat: -41.447, lng: 175.247, name: "Putangirua Pinnacles", date: "Mar 15", activity: "Paths of the Dead hike", week: 4, drive_miles: 71, drive_hrs: 2.0},
-            {lat: -39.140, lng: 175.565, name: "Tongariro", date: "Mar 16-17", activity: "Mt Doom - Alpine Crossing", week: 4, drive_miles: 230, drive_hrs: 5.0},
-            {lat: -38.684, lng: 176.070, name: "Taupo", date: "Mar 18", activity: "15,000ft Skydive", week: 4, drive_miles: 30, drive_hrs: 0.5},
-            {lat: -37.871, lng: 175.683, name: "Hobbiton (Matamata)", date: "Mar 19", activity: "Movie set tour (11:00) - Green Dragon", week: 4, drive_miles: 78, drive_hrs: 2.0},
-            {lat: -38.137, lng: 176.251, name: "Rotorua", date: "Mar 19-20", activity: "Māori Hāngī & Redwoods run", week: 4, drive_miles: 47, drive_hrs: 1.25},
-            {lat: -37.008, lng: 174.792, name: "Auckland", date: "Mar 20-21", activity: "Last night, van drop-off (Onehunga) & departure", week: 4, drive_miles: 137, drive_hrs: 3.0}
+            {lat: -41.447, lng: 175.247, name: "Putangirua Pinnacles", date: "Mar 15", activity: "Paths of the Dead hike", week: 4, drive_miles: 71, drive_hrs: 2.0, img: "images/stops/22.jpg", imgCredit: "Photo: Pseudopanax / Public domain", imgSource: "https://commons.wikimedia.org/wiki/File:Putangirua_Pinnacles_from_lookout.jpg"},
+            {lat: -39.140, lng: 175.565, name: "Tongariro", date: "Mar 16-17", activity: "Mt Doom - Alpine Crossing", week: 4, drive_miles: 230, drive_hrs: 5.0, img: "images/stops/23.jpg", imgCredit: "Photo: Eusebius / CC BY 3.0", imgSource: "https://commons.wikimedia.org/wiki/File:Le_Ngauruhoe_et_le_Ruapehu_vus_du_sommet_du_Tongariro.jpg"},
+            {lat: -38.684, lng: 176.070, name: "Taupo", date: "Mar 18", activity: "15,000ft Skydive", week: 4, drive_miles: 30, drive_hrs: 0.5, img: "images/stops/24.jpg", imgCredit: "Photo: Bo-deh / CC BY-SA 2.5", imgSource: "https://commons.wikimedia.org/wiki/File:Lake_Taupo.jpg"},
+            {lat: -37.871, lng: 175.683, name: "Hobbiton (Matamata)", date: "Mar 19", activity: "Movie set tour (11:00) - Green Dragon", week: 4, drive_miles: 78, drive_hrs: 2.0, img: "images/stops/25.jpg", imgCredit: "Photo: Harsh.gavhane / CC BY-SA 4.0", imgSource: "https://commons.wikimedia.org/wiki/File:Waterhouse_Lake_Front.jpg"},
+            {lat: -38.137, lng: 176.251, name: "Rotorua", date: "Mar 19-20", activity: "Māori Hāngī & Redwoods run", week: 4, drive_miles: 47, drive_hrs: 1.25, img: "images/stops/26.jpg", imgCredit: "Photo: Panamitsu / CC BY-SA 4.0", imgSource: "https://commons.wikimedia.org/wiki/File:Redwoods_Forest_Rotorua_07.jpg"},
+            {lat: -37.008, lng: 174.792, name: "Auckland", date: "Mar 20-21", activity: "Last night, van drop-off (Onehunga) & departure", week: 4, drive_miles: 137, drive_hrs: 3.0, img: "images/stops/27.jpg", imgCredit: "Photo: elpinto007 / CC BY-SA 2.0", imgSource: "https://commons.wikimedia.org/wiki/File:Auckland_skyline_-_May_2024_(2).jpg"}
         ];
 
         var weekColors = {
@@ -880,9 +896,17 @@
             });
             
             var marker = L.marker([displayCoord.lat, displayCoord.lng], {icon: customIcon}).addTo(map);
-            marker.bindPopup('<b>Stop ' + stopNumber + ': ' + point.name + '</b><br>' + 
+            var photoHtml = '';
+            if (point.img) {
+                photoHtml = '<div class="popup-photo">' +
+                    '<img src="' + point.img + '" width="240" height="150" alt="' + point.name + '" loading="lazy">' +
+                    '<a class="photo-credit" href="' + point.imgSource + '" target="_blank" rel="noopener">' + point.imgCredit + '</a>' +
+                    '</div>';
+            }
+            marker.bindPopup(photoHtml +
+                           '<b>Stop ' + stopNumber + ': ' + point.name + '</b><br>' + 
                            '<i>' + point.date + '</i><br>' + 
-                           point.activity);
+                           point.activity, {minWidth: 240, maxWidth: 260});
             
             // Store marker reference
             markers[index] = marker;
