@@ -348,7 +348,9 @@
         
         .panel-tab {
             flex: 1;
-            padding: 14px;
+            min-width: 0;
+            padding: 12px 4px;
+            line-height: 1.3;
             background: none;
             border: none;
             cursor: pointer;
@@ -736,6 +738,15 @@
                 font-size: 16px;
             }
             
+            .panel-tab {
+                padding: 10px 2px;
+                font-size: 11px;
+            }
+            
+            .cal-icons {
+                font-size: 12px;
+            }
+            
             #panel-content {
                 padding: 16px;
             }
@@ -771,6 +782,156 @@
             height: 150px;
             object-fit: cover;
             border-radius: 6px;
+        }
+        
+        .cal-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 4px;
+        }
+        
+        .cal-dow {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            text-align: center;
+            padding-bottom: 2px;
+        }
+        
+        .cal-day {
+            position: relative;
+            min-height: 58px;
+            padding: 3px 2px 12px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #e2e8f0;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            min-width: 0;
+            overflow: hidden;
+        }
+        
+        .cal-day.outside {
+            background: #f8fafc;
+            color: #cbd5e1;
+            cursor: default;
+        }
+        
+        .cal-day.selected {
+            box-shadow: 0 0 0 2px #2563eb;
+        }
+        
+        .cal-num {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        
+        .cal-day.outside .cal-num {
+            color: #cbd5e1;
+        }
+        
+        .cal-day.today .cal-num {
+            padding: 0 5px;
+            border-radius: 10px;
+            background: #2563eb;
+            color: white;
+        }
+        
+        .cal-icons {
+            font-size: 14px;
+            line-height: 1.3;
+            word-break: break-all;
+        }
+        
+        .cal-dot {
+            position: absolute;
+            right: 4px;
+            bottom: 4px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        
+        .cal-dot.booked, .cal-legend .booked { background: #16a34a; }
+        .cal-dot.prebook, .cal-legend .prebook { background: #f59e0b; }
+        .cal-dot.free, .cal-legend .free { background: #94a3b8; }
+        .cal-dot.pay, .cal-legend .pay { background: #3b82f6; }
+        
+        .cal-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            margin: 10px 0 4px;
+            font-size: 11px;
+            color: #64748b;
+        }
+        
+        .cal-legend span.swatch {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            margin-right: 4px;
+            border-radius: 50%;
+        }
+        
+        .cal-detail {
+            margin-top: 14px;
+        }
+        
+        .cal-entry {
+            margin-bottom: 10px;
+            padding: 10px 12px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        
+        .cal-entry-date {
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+        }
+        
+        .cal-entry-location {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        
+        .cal-entry-desc {
+            font-size: 13px;
+            color: #334155;
+            margin: 2px 0 4px;
+        }
+        
+        .cal-entry-details {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.5;
+            margin-top: 6px;
+        }
+        
+        .cal-map-btn {
+            margin-top: 8px;
+            padding: 6px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            background: #f8fafc;
+            color: #1e40af;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
         }
         
         .popup-nav {
@@ -821,6 +982,7 @@
             <button class="panel-tab active" data-tab="itinerary">📅 Itinerary</button>
             <button class="panel-tab" data-tab="booking">✅ Booking Checklist</button>
             <button class="panel-tab" data-tab="budget">💰 Budget</button>
+            <button class="panel-tab" data-tab="calendar">🗓️ Calendar</button>
         </div>
         <div id="panel-content">
             <div id="itinerary-content" class="tab-content active">
@@ -831,6 +993,9 @@
             </div>
             <div id="budget-content" class="tab-content">
                 <!-- Budget breakdown will be populated by JavaScript -->
+            </div>
+            <div id="calendar-content" class="tab-content">
+                <!-- Calendar will be populated by JavaScript -->
             </div>
         </div>
     </div>
@@ -1080,7 +1245,7 @@
         var itineraryData = {
             1: [
                 {date: "Feb 20", location: "London Heathrow", description: "✈️ Depart London - Singapore Airlines via Singapore", markerIndex: 0, details: "Depart LHR 10:40 (SQ317) via Singapore Changi, connecting to SQ295 into Christchurch. Total journey ~24hrs 10min with 1 stop.", stay: "On the plane (SQ317 / SQ295)"},
-                {date: "Feb 21 (EOD)", location: "Christchurch", description: "Arrival late evening (23:50) - overnight in Christchurch", markerIndex: 0, details: "Land at 23:50 after 2 flight legs. Campervan pickup deferred to the next morning - overnight near the airport rather than rushing straight to Tekapo.", stay: "Christchurch Airport hotel (see booking checklist)"},
+                {date: "Feb 21 (EOD)", location: "Christchurch", description: "Arrival late evening (23:50) - overnight in Christchurch", markerIndex: 0, details: "Land at 23:50 after 2 flight legs. Campervan pickup deferred to the next morning - overnight near the airport rather than rushing straight to Tekapo.", stay: "Christchurch Airport hotel (see booking checklist)", stayBooked: true},
                 {date: "Feb 22 AM", location: "Christchurch → Lake Tekapo", description: "Pick up campervan, drive to base camp - stunning turquoise waters", markerIndex: 1, drive_miles: 140, drive_hrs: 3.0, details: "Pick up your Mad Campers Nomad van from 46B Belfast Road, Belfast, Christchurch. Hit a PAK'nSAVE supermarket to stock up on plant-based high-protein fuel (tofu, local peanut butter, oats, beans). Drive 3 hours inland to the stunning turquoise waters of Lake Tekapo. Perfect base for the week ahead.", stay: "Freedom camp around Lake Tekapo / Lake Pukaki at a self-contained site (check CamperMate - Mackenzie rules change). Check the van has its blue self-contained sticker and green warrant card at pickup."},
                 {date: "Feb 23", location: "Mt Sunday (Edoras)", description: "The Tussock Run - 1.5hr fast-hike to Golden Hall summit", markerIndex: 2, drive_miles: 45, drive_hrs: 1.0, details: "Drive to Mt. Sunday. Enjoy a light, scenic 1.5-hour fast-hike to the summit where the Golden Hall of Meduseld sat. Smooth, easy footing.", stay: "Back to the Tekapo / Pukaki area - freedom camp at a self-contained site (CamperMate). Freedom camping is banned in Tekapo township. Around Lake Pukaki the council's self-contained site is The Pines (free, first come, max 3 nights per calendar month). In the council's restricted areas (Twizel, Fairlie, Lake Opuha, Edwards Stream) it's max 3 nights per spot in 30 days, not within 500m of a spot you've used and not within 20m of the lake shore. Elsewhere, check the signs (fines NZ$400)."},
                 {date: "Feb 24", location: "Mt Cook Village", description: "Hooker Valley Track (10km flat) - Jaw-dropping alpine views", markerIndex: 3, drive_miles: 35, drive_hrs: 0.75, details: "Drive to Mt. Cook Village. Walk the Hooker Valley Track (10km). Entirely flat on premium boardwalks, providing jaw-dropping alpine face views with zero joint strain.", stay: "Glentanner Park Centre, Lake Pukaki - ~20 min from the Hooker Valley track, hot showers and kitchen (White Horse Hill DOC campsite was full - DOC alert set in case a site frees up). Free fallback: The Pines, Lake Pukaki.", stayBook: true},
@@ -1652,6 +1817,254 @@
         }
         
         populateBudget();
+        
+        // ---- Calendar tab ----
+        // Built from itineraryData, so it stays in step with the itinerary.
+        var calMonths = {Feb: 1, Mar: 2};
+        var calIconRules = [
+            {icon: '✈️', re: /depart|departure|fly back|arrival late|✈️/},
+            {icon: '🚐', re: /pick up campervan|drop off the van|van drop-off/},
+            {icon: '🪂', re: /skydive/},
+            {icon: '⛴️', re: /ferry/},
+            {icon: '🏃', re: /\brun\b|race|🏃/},
+            {icon: '🥾', re: /hooker valley|roys peak|crossing|hike|summit|knob|stroll|ridge/},
+            {icon: '💆', re: /massage/},
+            {icon: '🚢', re: /cruise|fjord/},
+            {icon: '✨', re: /glowworm/},
+            {icon: '🎭', re: /māori|haka/},
+            {icon: '🎬', re: /edoras|lothl|hobbit|weta|anduin|paths of the dead|mordor|mt doom|ring maker|shire/}
+        ];
+        
+        function calKey(month, day) {
+            return month + '-' + day;
+        }
+        
+        // "Feb 25-26", "Mar 2 PM", "Feb 21 (EOD)" -> list of {month, day}
+        function calParseDays(dateText) {
+            var m = /^(Feb|Mar) (\d+)(?:-(\d+))?/.exec(dateText);
+            if (!m) return [];
+            var from = parseInt(m[2], 10);
+            var to = m[3] ? parseInt(m[3], 10) : from;
+            var days = [];
+            for (var d = from; d <= to; d++) {
+                days.push({month: m[1], day: d});
+            }
+            return days;
+        }
+        
+        function calStayKind(entry) {
+            if (!entry.stay) return null;
+            if (entry.stayBooked) return 'booked';
+            if (entry.stayBook) return 'prebook';
+            var text = entry.stay.toLowerCase();
+            if (text.indexOf('on the plane') === 0) return null;
+            if (/freedom camp|free campsite|\bfree\b|self-contained parking/.test(text)) return 'free';
+            return 'pay';
+        }
+        
+        function calBuildDays() {
+            var byDay = {};
+            Object.keys(itineraryData).forEach(function(week) {
+                itineraryData[week].forEach(function(entry) {
+                    calParseDays(entry.date).forEach(function(d) {
+                        var key = calKey(d.month, d.day);
+                        if (!byDay[key]) byDay[key] = {week: parseInt(week, 10), entries: []};
+                        byDay[key].entries.push(entry);
+                    });
+                });
+            });
+            return byDay;
+        }
+        
+        function calShowOnMap(markerIndex) {
+            if (window.innerWidth <= 768) {
+                // On a phone the panel covers the map, so close it first
+                document.getElementById('close-panel').click();
+                setTimeout(function() { goToStop(markerIndex); }, 350);
+            } else {
+                goToStop(markerIndex);
+            }
+        }
+        
+        function calRenderDetail(container, label, info) {
+            container.innerHTML = '';
+            if (!info) {
+                container.textContent = 'Not part of the trip.';
+                return;
+            }
+            info.entries.forEach(function(entry) {
+                var card = document.createElement('div');
+                card.className = 'cal-entry';
+                card.style.borderLeftColor = weekColors[info.week];
+                
+                var date = document.createElement('div');
+                date.className = 'cal-entry-date';
+                date.textContent = entry.date;
+                card.appendChild(date);
+                
+                var loc = document.createElement('div');
+                loc.className = 'cal-entry-location';
+                loc.textContent = entry.location;
+                card.appendChild(loc);
+                
+                var desc = document.createElement('div');
+                desc.className = 'cal-entry-desc';
+                desc.textContent = entry.description;
+                card.appendChild(desc);
+                
+                if (entry.stay) {
+                    var stay = document.createElement('div');
+                    stay.className = 'day-stay' + (entry.stayBooked ? ' booked' : entry.stayBook ? ' prebook' : '');
+                    stay.textContent = '🛏️ Accom: ' + entry.stay;
+                    if (entry.stayBook || entry.stayBooked) {
+                        var badge = document.createElement('span');
+                        badge.className = 'stay-badge';
+                        badge.textContent = entry.stayBooked ? '✅ BOOKED' : 'PRE-BOOK';
+                        stay.appendChild(badge);
+                    }
+                    card.appendChild(stay);
+                }
+                
+                if (entry.wellness) {
+                    var rec = document.createElement('div');
+                    rec.className = 'day-wellness';
+                    rec.textContent = '🧖 Recovery: ' + entry.wellness;
+                    if (entry.wellnessBook) {
+                        var wBadge = document.createElement('span');
+                        wBadge.className = 'stay-badge';
+                        wBadge.textContent = 'BOOK AHEAD';
+                        rec.appendChild(wBadge);
+                    }
+                    card.appendChild(rec);
+                }
+                
+                if (entry.details) {
+                    var details = document.createElement('div');
+                    details.className = 'cal-entry-details';
+                    details.innerHTML = entry.details;
+                    card.appendChild(details);
+                }
+                
+                if (typeof entry.markerIndex === 'number' && markers[entry.markerIndex]) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'cal-map-btn';
+                    btn.textContent = '📍 Show on map';
+                    btn.addEventListener('click', function() {
+                        calShowOnMap(entry.markerIndex);
+                    });
+                    card.appendChild(btn);
+                }
+                
+                container.appendChild(card);
+            });
+        }
+        
+        function populateCalendar() {
+            var container = document.getElementById('calendar-content');
+            container.innerHTML = '';
+            var byDay = calBuildDays();
+            
+            var title = document.createElement('div');
+            title.className = 'cal-title';
+            title.textContent = 'Feb – Mar 2027';
+            container.appendChild(title);
+            
+            var grid = document.createElement('div');
+            grid.className = 'cal-grid';
+            ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach(function(name) {
+                var dow = document.createElement('div');
+                dow.className = 'cal-dow';
+                dow.textContent = name;
+                grid.appendChild(dow);
+            });
+            
+            var detail = document.createElement('div');
+            detail.className = 'cal-detail';
+            
+            var now = new Date();
+            var todayKey = now.getFullYear() === 2027 && (now.getMonth() === 1 || now.getMonth() === 2)
+                ? calKey(now.getMonth() === 1 ? 'Feb' : 'Mar', now.getDate()) : null;
+            var firstKey = null;
+            var cells = {};
+            
+            // Mon 15 Feb to Sun 21 Mar 2027: five full weeks
+            var cursor = new Date(2027, 1, 15);
+            for (var i = 0; i < 35; i++) {
+                var month = cursor.getMonth() === 1 ? 'Feb' : 'Mar';
+                var dayNum = cursor.getDate();
+                var key = calKey(month, dayNum);
+                var info = byDay[key];
+                
+                var cell = document.createElement('div');
+                cell.className = 'cal-day' + (info ? '' : ' outside') + (key === todayKey ? ' today' : '');
+                if (info) cell.style.borderTopColor = weekColors[info.week];
+                
+                var num = document.createElement('div');
+                num.className = 'cal-num';
+                num.textContent = dayNum === 1 ? '1 ' + month : dayNum;
+                cell.appendChild(num);
+                
+                if (info) {
+                    if (!firstKey) firstKey = key;
+                    var text = info.entries.map(function(e) {
+                        return (e.location + ' ' + e.description).toLowerCase();
+                    }).join(' ');
+                    var icons = calIconRules.filter(function(rule) {
+                        return rule.re.test(text);
+                    }).slice(0, 3).map(function(rule) {
+                        return rule.icon;
+                    });
+                    var iconEl = document.createElement('div');
+                    iconEl.className = 'cal-icons';
+                    iconEl.textContent = icons.join('');
+                    cell.appendChild(iconEl);
+                    
+                    // Where you sleep that night: the last entry of the day with a stay
+                    var kind = null;
+                    info.entries.forEach(function(e) {
+                        var k = calStayKind(e);
+                        if (e.stay) kind = k;
+                    });
+                    if (kind) {
+                        var dot = document.createElement('span');
+                        dot.className = 'cal-dot ' + kind;
+                        cell.appendChild(dot);
+                    }
+                    
+                    cell.title = info.entries.map(function(e) { return e.location; }).join(' / ');
+                    (function(cellEl, cellKey, cellInfo, label) {
+                        cellEl.addEventListener('click', function() {
+                            Object.keys(cells).forEach(function(k) { cells[k].classList.remove('selected'); });
+                            cellEl.classList.add('selected');
+                            calRenderDetail(detail, label, cellInfo);
+                        });
+                    })(cell, key, info, month + ' ' + dayNum);
+                }
+                
+                cells[key] = cell;
+                grid.appendChild(cell);
+                cursor.setDate(cursor.getDate() + 1);
+            }
+            container.appendChild(grid);
+            
+            var legend = document.createElement('div');
+            legend.className = 'cal-legend';
+            legend.innerHTML =
+                '<span><span class="swatch booked"></span>Booked</span>' +
+                '<span><span class="swatch prebook"></span>Needs booking</span>' +
+                '<span><span class="swatch free"></span>Free camping</span>' +
+                '<span><span class="swatch pay"></span>Pay on the day / other</span>';
+            container.appendChild(legend);
+            
+            container.appendChild(detail);
+            
+            // Start on today during the trip, otherwise the first day
+            var startKey = (todayKey && byDay[todayKey]) ? todayKey : firstKey;
+            if (startKey) cells[startKey].click();
+        }
+        
+        populateCalendar();
         
         // Tab switching functionality
         document.querySelectorAll('.panel-tab').forEach(function(tab) {
