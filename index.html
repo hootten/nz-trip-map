@@ -772,6 +772,30 @@
             border-radius: 6px;
         }
         
+        .popup-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            gap: 8px;
+        }
+        
+        .popup-nav button {
+            flex: 1;
+            padding: 5px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #f8fafc;
+            color: #1e40af;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .popup-nav button:disabled {
+            color: #cbd5e1;
+            cursor: default;
+        }
+        
         .popup-photo .photo-credit {
             display: block;
             margin: 3px 0 6px;
@@ -821,6 +845,35 @@
         
         // Store markers for highlighting
         var markers = [];
+        var currentStop = -1;
+        
+        // Jump to a stop: open its pop-up (the map pans to fit) and highlight it in the itinerary
+        function goToStop(index) {
+            if (index < 0 || index >= markers.length) return;
+            markers[index].openPopup();
+            highlightItineraryItem(index);
+        }
+        
+        // Prev / Next buttons inside the pop-ups
+        document.addEventListener('click', function(e) {
+            var btn = e.target.closest('.popup-nav button[data-goto]');
+            if (!btn || btn.disabled) return;
+            e.preventDefault();
+            goToStop(parseInt(btn.getAttribute('data-goto'), 10));
+        });
+        
+        // Left / right arrow keys step through the stops
+        document.addEventListener('keydown', function(e) {
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+            var tag = (e.target.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
+            e.preventDefault();
+            if (e.key === 'ArrowRight') {
+                goToStop(currentStop < 0 ? 0 : currentStop + 1);
+            } else {
+                goToStop(currentStop < 0 ? 0 : currentStop - 1);
+            }
+        });
         var markerElements = [];
 
         var routePoints = [
@@ -903,10 +956,17 @@
                     '<a class="photo-credit" href="' + point.imgSource + '" target="_blank" rel="noopener">' + point.imgCredit + '</a>' +
                     '</div>';
             }
+            var navHtml = '<div class="popup-nav">' +
+                '<button type="button" data-goto="' + (index - 1) + '"' + (index === 0 ? ' disabled' : '') + '>◀ Prev</button>' +
+                '<button type="button" data-goto="' + (index + 1) + '"' + (index === routePoints.length - 1 ? ' disabled' : '') + '>Next ▶</button>' +
+                '</div>';
             marker.bindPopup(photoHtml +
                            '<b>Stop ' + stopNumber + ': ' + point.name + '</b><br>' + 
                            '<i>' + point.date + '</i><br>' + 
-                           point.activity, {minWidth: 240, maxWidth: 260});
+                           point.activity + navHtml, {minWidth: 240, maxWidth: 260});
+            marker.on('popupopen', function() {
+                currentStop = index;
+            });
             
             // Store marker reference
             markers[index] = marker;
