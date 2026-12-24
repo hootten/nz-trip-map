@@ -451,6 +451,7 @@
         .booking-link {
             display: inline-block;
             margin-top: 10px;
+            margin-right: 6px;
             padding: 6px 14px;
             background: #2563eb;
             color: white;
@@ -1301,7 +1302,7 @@
             {date: "Dec 2026", title: "Book Queenstown Lakeview Holiday Park (Mar 5-7) - Deposit", details: "Hampshire Holiday Parks Queenstown Lakeview, powered site, 3 nights (NZ$225 total). First night paid as deposit: NZ$76.88 (NZ$75 + 2.5% card surcharge). Cancel 15+ days before arrival for a NZ$25 fee; non-refundable within 14 days. Most other nights are freedom camping, DOC campsites (several now need booking - see below) or a turn-up holiday park - see 'Accom' on each day in the itinerary.", id: "queenstown-camp", cost: 33},
             {date: "Dec 2026", title: "Book Hobbiton Tour", details: "11:00 Hobbiton Movie Set tour, Fri Mar 19, departing The Shire's Rest (501 Buckland Road). NZ$130. (Mar 20 was fully booked.)", id: "hobbiton", cost: 58},
             {date: "Dec 2026", title: "Book Weta Workshop Tour", details: "1:00pm Standard Tour (90 min), Sun Mar 14, at the Wētā Cave, 1 Weka Street, Miramar. Arrive by 12:45 to collect tickets. Free but limited on-street parking - allow time to find a spot for the van. Full refund if cancelled 48+ hrs before.", id: "weta", cost: 28, link: "https://bookings.wetaworkshop.com/ManageBookingPortal/", linkText: "🔗 Manage booking"},
-            {date: "Dec 2026", title: "Get Travel Insurance", details: "Buy now - cancellation cover protects the flights, van deposit and bookings already paid. Medical sports insurance covering marathon training, hiking and adventure activities. Check it covers the skydive (often an add-on) and campervan hire excess (standard excess policies often exclude campervans). Include a PLB tracker if doing remote hikes. Estimate ~£90: a ~30-day single-trip policy (worldwide excl. USA) with cancellation cover for everything prepaid ~£60-80, plus ~£15-30 for the adventure-activities add-on for the skydive. Declaring a medical condition can raise the price. Campervan excess cover not included.", id: "insurance", cost: 90},
+            {date: "Dec 2026", title: "Get Travel Insurance - esure Premium annual multi-trip", details: "Plan: esure Premium annual multi-trip (via Idol), quoted £99.79. Choose: Worldwide including USA; winter sports and cruise add-ons; start date = the day you buy (cancellation cover starts then). Cover: 45 days per trip, £15m medical, £5,000 cancellation, £2,000 baggage, £70 excess. Training runs and hikes up to 2,500m are covered; the tandem skydive and the half marathon (no cover while racing) are not covered as standard. Emailed esure (esureservice@hoodtravel.co.uk, 0345 600 3950) and Trusted (travel.sales@trustedinsurances.com, 0330 053 4259) asking to add both - buy once they reply. If esure can't, still buy esure: NZ's ACC pays for accident treatment in NZ. Backup: Trusted Ultimate £101.93 - has a marathon add-on, but only £3,000 cancellation and £99 excess. Medical screening: declare the broken thumb (if within the last 2 years) and the condition behind your medical licence. Campervan excess cover isn't included - sort with Mad Campers.", id: "insurance", cost: 100, link: "https://www.esure.com/travel-insurance", linkText: "🔗 esure travel insurance", extraLinks: [{url: "https://www.trustedinsurances.com/travel/annualmultitrip", text: "🔗 Trusted annual multi-trip (backup)"}]},
             {date: "Dec 2026", title: "Book Glentanner Park Centre, Mt Cook (Wed 24 Feb)", details: "White Horse Hill DOC campsite is full for Feb 24, so book Glentanner instead: holiday park on Lake Pukaki, ~20 min from the Hooker Valley track, hot showers and kitchen. Non-powered from ~NZ$37 per person, powered from ~NZ$43. Check the cancellation terms. Also set a DOC 'Create Notification' alert for White Horse Hill on Feb 24 (bookings.doc.govt.nz, park 837) and swap if a site frees up.", id: "glentanner", cost: 18, link: "https://www.glentanner.co.nz/book-online/"},
             {date: "Dec 2026", title: "Book Cascade Creek DOC Campsite (Mar 1)", details: "Milford Road, ~1 hr from Te Anau and ~1 hr from Milford Sound. Booking-only, NZ$18. The link opens DOC's Milford Road campsites - pick Cascade Creek. (Its DOC page still shows an old season-opening note, so check it's bookable for Mar 1; if not, book Henry Creek instead.)", id: "doc-cascadecreek", cost: 8, link: "https://bookings.doc.govt.nz/Web/Default.aspx#!park/804/"},
             {date: "Dec 2026", title: "Book Pleasant Flat DOC Campsite (Mar 8)", details: "Haast Pass, ~25 min past the Blue Pools towards Haast. Booking-only, NZ$15. Flush toilets, tap water. (Fallback: Cameron Flat, also NZ$15.)", id: "doc-pleasantflat", cost: 7, link: "https://bookings.doc.govt.nz/Web/Default.aspx#!park/796/2652"},
@@ -1413,19 +1414,26 @@
                 bookingContent.appendChild(bookingTitle);
                 bookingContent.appendChild(bookingDetails);
                 
-                // Add a booking link button if one is provided
+                // Add booking link buttons: the main link plus any extra links
+                var taskLinks = [];
                 if (task.link) {
+                    taskLinks.push({url: task.link, text: task.linkText || '🔗 Open booking link'});
+                }
+                (task.extraLinks || []).forEach(function(extra) {
+                    taskLinks.push(extra);
+                });
+                taskLinks.forEach(function(linkInfo) {
                     var bookingLink = document.createElement('a');
                     bookingLink.className = 'booking-link';
-                    bookingLink.href = task.link;
+                    bookingLink.href = linkInfo.url;
                     bookingLink.target = '_blank';
                     bookingLink.rel = 'noopener noreferrer';
-                    bookingLink.textContent = task.linkText || '🔗 Open booking link';
+                    bookingLink.textContent = linkInfo.text;
                     bookingLink.addEventListener('click', function(e) {
                         e.stopPropagation();
                     });
                     bookingContent.appendChild(bookingLink);
-                }
+                });
                 
                 bookingHeader.appendChild(checkbox);
                 bookingHeader.appendChild(bookingContent);
