@@ -848,10 +848,20 @@
         var markers = [];
         var currentStop = -1;
         
-        // Jump to a stop: open its pop-up (the map pans to fit) and highlight it in the itinerary
+        // Zoom to a stop and place it just below the centre of the map, leaving room
+        // for its pop-up above. Used for map clicks, itinerary clicks and Prev/Next,
+        // so every route ends with the stop in the same place on screen.
+        function focusStopView(index) {
+            var zoom = 10;
+            var markerPoint = map.project(markers[index].getLatLng(), zoom);
+            map.setView(map.unproject(markerPoint.subtract([0, 150]), zoom), zoom);
+        }
+        
+        // Jump to a stop: open its pop-up, centre and zoom on it, and highlight it in the itinerary
         function goToStop(index) {
             if (index < 0 || index >= markers.length) return;
             markers[index].openPopup();
+            focusStopView(index);
             highlightItineraryItem(index);
         }
         
@@ -964,7 +974,7 @@
             marker.bindPopup(photoHtml +
                            '<b>Stop ' + stopNumber + ': ' + point.name + '</b><br>' + 
                            '<i>' + point.date + '</i><br>' + 
-                           point.activity + navHtml, {minWidth: 240, maxWidth: 260});
+                           point.activity + navHtml, {minWidth: 240, maxWidth: 260, autoPan: false});
             marker.on('popupopen', function() {
                 currentStop = index;
             });
@@ -974,6 +984,8 @@
             
             // Add click event to marker
             marker.on('click', function() {
+                // Centre and zoom on the stop, the same as clicking it in the itinerary
+                focusStopView(index);
                 highlightItineraryItem(index);
             });
             
@@ -1193,7 +1205,7 @@
                         // Pan to marker
                         if (markers[markerIdx]) {
                             markers[markerIdx].openPopup();
-                            map.setView(markers[markerIdx].getLatLng(), 10);
+                            focusStopView(markerIdx);
                         }
                     });
                     
