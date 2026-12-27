@@ -806,6 +806,16 @@
             background: #fef3c7;
             color: #92400e;
         }
+        .van-guide {
+            margin: 4px 0 6px;
+            padding-left: 18px;
+            font-size: 13px;
+            color: #334155;
+            line-height: 1.5;
+        }
+        .van-guide li {
+            margin-bottom: 6px;
+        }
         .prep-reset {
             margin-top: 16px;
             padding: 8px 12px;
@@ -1601,7 +1611,7 @@
             {date: "Dec 2026", title: "Book Hobbiton Tour", details: "11:00 Hobbiton Movie Set tour, Fri Mar 19, departing The Shire's Rest (501 Buckland Road). NZ$130. (Mar 20 was fully booked.)", id: "hobbiton", cost: 58},
             {date: "Dec 2026", title: "Book Weta Workshop Tour", details: "1:00pm Standard Tour (90 min), Sun Mar 14, at the Wētā Cave, 1 Weka Street, Miramar. Arrive by 12:45 to collect tickets. Free but limited on-street parking - allow time to find a spot for the van. Full refund if cancelled 48+ hrs before.", id: "weta", cost: 28, link: "https://bookings.wetaworkshop.com/ManageBookingPortal/", linkText: "🔗 Manage booking"},
             {date: "Dec 2026", title: "Get Travel Insurance - esure Premium annual multi-trip", details: "Plan: esure Premium annual multi-trip (via Idol), quoted £99.79. Choose: Worldwide including USA; winter sports and cruise add-ons; start date = the day you buy (cancellation cover starts then). Cover: 45 days per trip, £15m medical, £5,000 cancellation, £2,000 baggage, £70 excess. Training runs and hikes up to 2,500m are covered; the tandem skydive and the half marathon (no cover while racing) are not covered as standard. Emailed esure (esureservice@hoodtravel.co.uk, 0345 600 3950) and Trusted (travel.sales@trustedinsurances.com, 0330 053 4259) asking to add both - buy once they reply. If esure can't, still buy esure: NZ's ACC pays for accident treatment in NZ. Backup: Trusted Ultimate £101.93 - has a marathon add-on, but only £3,000 cancellation and £99 excess. Medical screening: declare the broken thumb (if within the last 2 years) and the condition behind your medical licence. Campervan excess cover isn't included - sort with Mad Campers.", id: "insurance", cost: 100, link: "https://www.esure.com/travel-insurance", linkText: "🔗 esure travel insurance", extraLinks: [{url: "https://www.trustedinsurances.com/travel/annualmultitrip", text: "🔗 Trusted annual multi-trip (backup)"}]},
-            {date: "Dec 2026", title: "Book Glentanner Park Centre, Mt Cook (Wed 24 Feb)", details: "White Horse Hill DOC campsite is full for Feb 24, so book Glentanner instead: holiday park on Lake Pukaki, ~20 min from the Hooker Valley track, hot showers and kitchen. Non-powered from ~NZ$37 per person, powered from ~NZ$43. Check the cancellation terms. Also set a DOC 'Create Notification' alert for White Horse Hill on Feb 24 (bookings.doc.govt.nz, park 837) and swap if a site frees up.", id: "glentanner", cost: 18, link: "https://www.glentanner.co.nz/book-online/"},
+            {date: "Dec 2026", title: "Book Glentanner Park Centre, Mt Cook (Wed 24 Feb)", details: "White Horse Hill DOC campsite is full for Feb 24, so book Glentanner instead: holiday park on Lake Pukaki, ~20 min from the Hooker Valley track, hot showers and kitchen. Non-powered from ~NZ$37 per person, powered from ~NZ$43 - powered vs unpowered is OUTSTANDING until Mad Campers confirm whether the NoMAD can plug in (asked 27 Dec). Check the cancellation terms. Also set a DOC 'Create Notification' alert for White Horse Hill on Feb 24 (bookings.doc.govt.nz, park 837) and swap if a site frees up.", id: "glentanner", cost: 18, link: "https://www.glentanner.co.nz/book-online/"},
             {date: "Dec 2026", title: "Book Cascade Creek DOC Campsite (Mar 1)", details: "Milford Road, ~1 hr from Te Anau and ~1 hr from Milford Sound. Booking-only, NZ$18. The link opens DOC's Milford Road campsites - pick Cascade Creek. (Its DOC page still shows an old season-opening note, so check it's bookable for Mar 1; if not, book Henry Creek instead.)", id: "doc-cascadecreek", cost: 8, link: "https://bookings.doc.govt.nz/Web/Default.aspx#!park/804/"},
             {date: "Dec 2026", title: "Book Pleasant Flat DOC Campsite (Mar 8)", details: "Haast Pass, ~25 min past the Blue Pools towards Haast. Booking-only, NZ$15. Flush toilets, tap water. (Fallback: Cameron Flat, also NZ$15.)", id: "doc-pleasantflat", cost: 7, link: "https://bookings.doc.govt.nz/Web/Default.aspx#!park/796/2652"},
             {date: "Dec 2026", title: "Book Mangahuia DOC Campsite (Mar 16)", details: "Tongariro, ~10 min from National Park Village. Booking-only - no spaces kept for walk-ins. NZ$18.", id: "doc-mangahuia", cost: 8, link: "https://bookings.doc.govt.nz/Web/Default.aspx#!park/839/2760"},
@@ -1618,13 +1628,14 @@
             {date: "Early Feb 2027", title: "Book Tongariro Crossing Shuttle", details: "Mar 17, from National Park Village. Also make the free DOC Tongariro Alpine Crossing booking for Mar 17 - shuttles need it. Parking at the Mangatepopo start is limited to 4 hours, so a shuttle is needed. ~NZ$45.", id: "tongariro-shuttle", cost: 20, link: "https://doc.govt.nz/parks-and-recreation/places-to-go/central-north-island/places/tongariro-national-park/things-to-do/tracks/tongariro-alpine-crossing/booking", linkText: "🔗 DOC Crossing booking"},
             {date: "Early Feb 2027", title: "Book Abel Tasman Water Taxi", details: "Mar 11, one-way Marahau → Bark Bay, then run ~21-24km back via Anchorage. (Awaroa is ~37km back - too far.) Book an early departure. ~NZ$55-65.", id: "abel-tasman-taxi", cost: 30},
             {date: "Early Feb 2027", title: "Book He Puna Taimoana Hot Pools (Feb 28) - book by Sun 7 Feb", details: "Post-race soak, 195 Marine Parade, New Brighton. Book the Sunday 12:30-2:30pm session (sessions are 1h45; walk-ins only if it isn't full, no waitlist). NZ$28 adult weekend price, including sauna, steam room and the 7°C plunge pool.", id: "wellness-hepuna", cost: 13, link: "https://hepunataimoana.co.nz/buy-now"},
-            {date: "Early Feb 2027", title: "Book Tasman Holiday Parks Te Anau (Mar 2) - book by Sun 7 Feb", details: "Powered site for the glowworm night - the hot tubs and sauna are for guests only. Hot tub NZ$30 for 45 min (book at reception, 4-9pm); sauna free for guests. Site price isn't published - check the booking page (estimate ~NZ$60).", id: "wellness-teanau", cost: 40, link: "https://book.tasmanholidayparks.com/te-anau/"},
+            {date: "Early Feb 2027", title: "Book Tasman Holiday Parks Te Anau (Mar 2) - book by Sun 7 Feb", details: "Site for the glowworm night - powered or unpowered is OUTSTANDING: asked Mad Campers on 27 Dec whether the NoMAD can plug in; book unpowered if not - the hot tubs and sauna are for guests only. Hot tub NZ$30 for 45 min (book at reception, 4-9pm); sauna free for guests. Site price isn't published - check the booking page (estimate ~NZ$60).", id: "wellness-teanau", cost: 40, link: "https://book.tasmanholidayparks.com/te-anau/"},
             {date: "Early Feb 2027", title: "Book The Sauna Wānaka (Mar 4) - book by Sun 7 Feb", details: "Evening social session after Roys Peak, 197 Outlet Road. NZ$34. Bookings essential (waitlist if full). Less than 48 hours' notice gets no refund.", id: "wellness-wanaka", cost: 15, link: "https://www.thesaunawanaka.co.nz/schedule"},
             {date: "Early Feb 2027", title: "Book Watershed Floating Sauna, Queenstown (Mar 7) - book by Sun 7 Feb", details: "Shared 75-min session on Lake Wakatipu, St Omer's Wharf, Beach Street. ~NZ$59 (from a listing - check the price). Book once your massage time is set, and go before the massage.", id: "wellness-watershed", cost: 27, link: "https://www.newzealand.com/int/plan/business/queenstown-floating-sauna-cold-plunge-watershed/"},
             {date: "Early Feb 2027", title: "Buy Van Excess Cover - Tripcover Plan B (or Mad Campers 'You're Good')", details: "You're on Mad Campers' Risk Taker option: you pay up to NZ$5,000 per incident for any van damage, whoever is at fault, plus a NZ$2,500 bond at pickup. First choice: Tripcover Plan B (Allianz NZ) - pays up to NZ$6,000 per claim with no policy excess, open to any nationality, covers single-vehicle accidents, roof, underbody, windscreen and tyres. Before buying, compare with Mad Campers' 'You're Good' price (removes the bond and the NZ$5,000 risk - ask them, it's not on the website). Backups: RentalCover.com (get written confirmation it covers a campervan with a built-in bed), Questor Motorhome Hire Excess (max ~£2,150 a claim). With outside cover you pay Mad Campers first, then claim back with their invoice and damage report. No cover pays if you break the rental terms: gravel/4WD roads, beaches, fords, Skippers Canyon, Ball Hut Road, rollovers. Your esure travel policy doesn't cover this. Cost is an estimate - update once quoted.", id: "van-excess", cost: 150, link: "https://www.tripcover.co.nz/", linkText: "🔗 Tripcover quote", extraLinks: [{url: "https://www.madcampers.co.nz/insurance", text: "🔗 Mad Campers insurance"}, {url: "https://www.rentalcover.com/en-us/motorhome-excess-coverage", text: "🔗 RentalCover (backup)"}, {url: "https://www.questor-insurance.co.uk/insurance-products/motorhome-hire-excess-insurance", text: "🔗 Questor (backup)"}]},
             {date: "Feb 2027", title: "Queenstown Lakeview Balance - auto-charged Fri 19 Feb", details: "Remaining NZ$150 (~NZ$153.75 with the 2.5% card surcharge) for the Mar 5-7 stay. Charged automatically to the card on file 14 days before arrival - Fri 19 Feb, the day before you fly. No action needed - tick once it's gone out.", id: "queenstown-camp-balance", cost: 67},
             {date: "Feb 2027", title: "Van Pickup (Mon 22 Feb) - Hire Chair + Fleece Blanket, NZ$2,500 Bond", details: "At the Mad Campers desk: hire a camping chair (NZ$15 for the trip) and a fleece blanket (NZ$20 for the trip - the van has no heater). Skip the table and chilly bin. They hold a NZ$2,500 bond on your card (use the Barclaycard; refunded after a clean return) - leave ~NZ$7,500 of room in case of a damage charge. Ask whether toilet chemicals are supplied. Cost = the two hire items (~NZ$35).", id: "van-pickup-extras", cost: 16},
-            {date: "Mar 2027", title: "Book Secret Spot Hot Tubs, Rotorua (Sat Mar 20) - book by Sat 13 Mar", details: "Post-Redwoods soak: private cedar hot tub with a cold plunge. NZ$46, solo bookings fine. It's a Saturday, so book about a week ahead (walk-ins only sometimes). A late-morning slot still gets you to Auckland mid-afternoon. Skip if Mar 20 becomes the skydive backup.", id: "wellness-secretspot", cost: 21, link: "https://secretspothottubs.rezdy.com"}
+            {date: "Mar 2027", title: "Book Secret Spot Hot Tubs, Rotorua (Sat Mar 20) - book by Sat 13 Mar", details: "Post-Redwoods soak: private cedar hot tub with a cold plunge. NZ$46, solo bookings fine. It's a Saturday, so book about a week ahead (walk-ins only sometimes). A late-morning slot still gets you to Auckland mid-afternoon. Skip if Mar 20 becomes the skydive backup.", id: "wellness-secretspot", cost: 21, link: "https://secretspothottubs.rezdy.com"},
+            {date: "During the trip (22 Feb - 21 Mar)", title: "Fuel - NoMAD, ~3,800 km", details: "Estimate: ~3,500 km on the itinerary plus local driving. ~7.5 L/100km (Sienta with the camper build) = ~285 L of 91 petrol at ~NZ$2.90/L = ~NZ$830. 2026 pump prices ran ~NZ$2.57-3.02/L, and rural stations cost more. ~42L tank, ~500 km a tank. Return the van with the same fuel level as at pickup. Tick at the end of the trip.", id: "fuel", cost: 365}
         ];
         
         // Populate booking checklist
@@ -2197,6 +2208,7 @@
                     {id: 'shop-adapters', text: 'NZ/Australia plug adapters x2', note: 'Type I - for hotel and campsite kitchens; the van itself is USB only.'},
                     {id: 'shop-powerbank', text: 'Power bank (~20,000mAh)', note: 'The van has USB sockets but no 3-pin socket.'},
                     {id: 'shop-cables', text: 'Spare long USB cables'},
+                    {id: 'shop-tablet', text: 'Tablet for films and TV', note: 'Download shows on wifi before you go and at holiday parks - signal is patchy and eSIM data goes fast. Charges from the van\'s USB while driving.'},
                     {id: 'shop-towel', text: 'Quick-dry towel', note: 'The van gives you one bath towel - a second for hot pools, plunges and swims.'},
                     {id: 'shop-sleep', text: 'Eye mask + earplugs', note: 'Sunrise ~6:30-7:30; busy campsites.'},
                     {id: 'shop-headtorch', text: 'Head torch'},
@@ -2251,6 +2263,7 @@
                     {id: 'tech-adapters', text: 'Plug adapters', shop: true},
                     {id: 'tech-powerbank', text: 'Power bank', shop: true},
                     {id: 'tech-cables', text: 'USB cables', shop: true},
+                    {id: 'tech-tablet', text: 'Tablet + charger, shows downloaded', shop: true},
                     {id: 'tech-headphones', text: 'Headphones'},
                     {id: 'tech-headtorch', text: 'Head torch', shop: true}
                 ]},
@@ -2307,13 +2320,77 @@
         };
         var prepView = 'shopping';
 
+        // Van life guide (static, trusted text - rendered as HTML)
+        var vanLifeGuide = [
+            {title: '🚐 The van', points: [
+                '<b>NoMAD</b> (Toyota Sienta, 2015+): 4.3m long, 1.7m wide, 2.4m high. 1.9m standing room, single bed ~1.9-2.0m x 68cm.',
+                '<b>Included:</b> linen, pillow and duvet; bath towel and tea towel; cutlery and dinnerware; frying pan, saucepan, plate and bowl; utensils and a can/bottle opener; salt, pepper, oil and washing-up liquid.',
+                '<b>Kit:</b> 2-burner gas cooker, 21L fridge, sink with a 2m hose tap, 19L clean / 20L waste water, 10L cassette toilet (self-contained), second battery, USB sockets, LED lights, curtains.',
+                '<b>Not included:</b> heater, shower, 3-pin socket.',
+                '<b>⏳ Outstanding:</b> can it plug in at powered sites? Asked Mad Campers on 27 Dec - awaiting reply. Until then, don\'t pay extra for powered sites.'
+            ]},
+            {title: '🔋 Electricity', points: [
+                'The fridge, lights and USB sockets run off a <b>second battery that charges while you drive</b>. Your normal daily drive keeps it topped up.',
+                '<b>At pickup, ask:</b> how long the battery lasts without driving, and whether there\'s a charge gauge.',
+                'The <b>fridge is the big drain</b>: keep it shut, don\'t overfill it, and put things in already cold.',
+                '<b>Days parked are the risk</b> - mainly Queenstown, Mar 6-7. If the van can\'t plug in there, take a short drive (Arrowtown is 20 min) or turn the fridge down.',
+                'Don\'t idle the engine to charge - slow, and campsites don\'t like it. No 3-pin socket, so nothing with a plug (laptops, hair dryers).'
+            ]},
+            {title: '🔌 Charging phone, watch and tablet', points: [
+                '<b>Driving:</b> charge from the van\'s USB sockets - phone, watch, tablet and the power bank.',
+                '<b>Overnight and on hikes:</b> run off the power bank (~2-3 days of phone and watch).',
+                '<b>Mains top-ups:</b> holiday park kitchens, cafés and hot pools - bring the plug adapters.',
+                '<b>Before the no-signal stretches</b> (Milford Road, Haast Pass, DOC campsites): charge everything and download shows and maps on wifi.'
+            ]},
+            {title: '⛽ Fuel', points: [
+                '<b>91 unleaded</b>, ~42L tank, ~500 km a tank. Budget: ~£365 for the trip (in the Budget tab).',
+                '<b>South Island rule: fill up at half a tank.</b>',
+                'Fill up before: <b>Mt Cook</b> (Tekapo / Twizel), <b>Milford Road</b> (Te Anau - there and back), <b>Haast Pass and the West Coast</b> (Wānaka, then whenever you pass a station), <b>Cape Palliser</b> (Martinborough / Featherston), <b>Desert Road</b> (Taupō / National Park).',
+                'Many rural stations are unstaffed: pay by card at the pump (know your PIN). The <b>Gaspy</b> app shows the cheapest fuel nearby.',
+                '<b>Photo the fuel gauge at pickup</b> and refill to the same level near Onehunga before drop-off (otherwise NZ$40 + fuel).'
+            ]},
+            {title: '🔥 Gas', points: [
+                'The cooker runs on a gas (LPG) bottle. <b>At pickup, ask</b> its size and how long it usually lasts.',
+                'Refills: some petrol stations and hardware stores (Mitre 10, Bunnings) - ask at pickup where they recommend.',
+                'Return it full or pay NZ$35 - refill before drop-off or just pay the fee, whichever is easier.'
+            ]},
+            {title: '💧 Water', points: [
+                'The <b>19L tank lasts ~1-2 days</b> of cooking and washing up. Fill it at every campsite tap.',
+                'Keep the <b>10L container</b> full as a backup: Bendigo and the Pinnacles have no drinking water, and Cascade Creek is stream water (boil it).',
+                'Only fill from taps marked as drinking water.'
+            ]},
+            {title: '🚽 Toilet and waste water', points: [
+                'The <b>10L cassette needs emptying every 2-3 days</b> at a dump station - holiday parks, or find public ones in CamperMate.',
+                'Use public toilets whenever you can - the cassette lasts much longer.',
+                'Empty the 20L waste water tank at the same dump stations. Never empty either on the ground.',
+                'Freedom camping needs a working toilet - that\'s what makes the van "self-contained".'
+            ]},
+            {title: '🚿 Showers and laundry', points: [
+                'No shower in the van. Holiday parks have them: Glentanner, North South, Te Anau, Marahau, Lower Hutt and the last night near Auckland (look for "shower & laundry stop" in the itinerary).',
+                'In between: hot pools (Tekapo Springs, Glacier Hot Pools, Otumuheke Stream) and coin showers at some campsites.',
+                'Holiday park laundries are usually coin or card - wash about once a week.'
+            ]},
+            {title: '🏕️ Campsites and rubbish', points: [
+                'Freedom camp only where signs or CamperMate allow it, and leave no trace.',
+                'DOC campsites mostly have no bins - take rubbish out with you. Bin it at holiday parks or in town.',
+                'Arrive by mid-afternoon at first-come sites (Bendigo, Albert Town, Reid\'s Farm).'
+            ]},
+            {title: '✅ Return checklist (Sun 21 Mar, Onehunga)', points: [
+                'Drop-off by appointment (Sunday) - arrange in advance.',
+                'Fuel back to the pickup level; gas bottle full.',
+                'Toilet cassette emptied and cleaned; waste tank emptied and rinsed; fresh tank empty (otherwise NZ$300).',
+                'Interior clean, rubbish out (otherwise up to NZ$150).',
+                'Return the hired chair and blanket.'
+            ]}
+        ];
+
         function populatePrep() {
             var content = document.getElementById('prep-content');
             content.innerHTML = '';
 
             var sw = document.createElement('div');
             sw.className = 'prep-switch';
-            [['shopping', '🛒 Shopping'], ['packing', '🧳 Packing']].forEach(function(opt) {
+            [['shopping', '🛒 Shopping'], ['packing', '🧳 Packing'], ['vanlife', '🚐 Van life']].forEach(function(opt) {
                 var btn = document.createElement('button');
                 btn.type = 'button';
                 btn.textContent = opt[1];
@@ -2326,14 +2403,22 @@
             });
             content.appendChild(sw);
 
-            if (prepView === 'shopping') {
-                var van = document.createElement('details');
-                van.className = 'prep-van';
-                van.innerHTML = '<summary>🚐 What the van includes</summary>' +
-                    '<p><b>NoMAD</b> (Toyota Sienta): 4.3m long, 1.7m wide, 2.4m high. 1.9m standing room, single bed ~1.9-2.0m x 68cm.</p>' +
-                    '<p><b>Included:</b> linen, pillow and duvet; bath towel and tea towel; cutlery and dinnerware; frying pan, saucepan, plate and bowl; utensils and a can/bottle opener; salt, pepper, oil and washing-up liquid. 2-burner gas cooker, 21L fridge, sink with a 2m hose tap, 19L clean / 20L waste water, 10L cassette toilet, USB sockets.</p>' +
-                    '<p><b>Not included:</b> heater, shower, 3-pin socket. Full details on the campervan item in the Booking Checklist.</p>';
-                content.appendChild(van);
+            if (prepView === 'vanlife') {
+                vanLifeGuide.forEach(function(section) {
+                    var title = document.createElement('div');
+                    title.className = 'prep-section-title';
+                    title.textContent = section.title;
+                    content.appendChild(title);
+                    var list = document.createElement('ul');
+                    list.className = 'van-guide';
+                    section.points.forEach(function(point) {
+                        var li = document.createElement('li');
+                        li.innerHTML = point;
+                        list.appendChild(li);
+                    });
+                    content.appendChild(list);
+                });
+                return;
             }
 
             var sections = prepLists[prepView];
