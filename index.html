@@ -700,6 +700,123 @@
         }
         
         /* Mobile-Friendly Responsive Styles */
+        /* Prep tab: shopping and packing lists */
+        .prep-switch {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .prep-switch button {
+            flex: 1;
+            padding: 9px 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            font-weight: 600;
+            font-size: 13px;
+            color: #475569;
+            cursor: pointer;
+        }
+        .prep-switch button.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: white;
+        }
+        .prep-van {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            font-size: 12px;
+            color: #475569;
+            line-height: 1.5;
+        }
+        .prep-van summary {
+            font-weight: 600;
+            color: #1e293b;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .prep-van p {
+            margin: 6px 0 0;
+        }
+        .prep-section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-weight: 700;
+            font-size: 14px;
+            color: #1e293b;
+            margin: 16px 0 6px;
+            padding-bottom: 4px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .prep-count {
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+        }
+        .prep-section-note {
+            font-size: 12px;
+            color: #64748b;
+            margin: 0 0 6px;
+        }
+        .prep-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 7px 4px;
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+        }
+        .prep-item input {
+            margin-top: 2px;
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .prep-text {
+            font-size: 13px;
+            color: #1e293b;
+        }
+        .prep-note {
+            display: block;
+            font-size: 11.5px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+        .prep-item.done .prep-text {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+        .prep-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 1px 6px;
+            border-radius: 10px;
+            margin-left: 4px;
+            vertical-align: 1px;
+            background: #e2e8f0;
+            color: #475569;
+        }
+        .prep-tag.shop {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .prep-reset {
+            margin-top: 16px;
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            color: #475569;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
         @media (max-width: 768px) {
             .legend {
                 opacity: 0;
@@ -983,6 +1100,7 @@
             <button class="panel-tab" data-tab="booking">✅ Booking Checklist</button>
             <button class="panel-tab" data-tab="budget">💰 Budget</button>
             <button class="panel-tab" data-tab="calendar">🗓️ Calendar</button>
+            <button class="panel-tab" data-tab="prep">🎒 Prep</button>
         </div>
         <div id="panel-content">
             <div id="itinerary-content" class="tab-content active">
@@ -996,6 +1114,9 @@
             </div>
             <div id="calendar-content" class="tab-content">
                 <!-- Calendar will be populated by JavaScript -->
+            </div>
+            <div id="prep-content" class="tab-content">
+                <!-- Shopping and packing lists will be populated by JavaScript -->
             </div>
         </div>
     </div>
@@ -1473,7 +1594,7 @@
             {date: "Aug 2026", title: "Enter the Race", details: "Register for Christchurch Motorway Half Marathon (Feb 28, 2027). Early-bird registration ~£38.", id: "race", cost: 38},
             {date: "Sep 2026", title: "Book Flights", details: "Singapore Airlines, 1 stop via Singapore (SQ317/SQ295 outbound, SQ286/SQ312 return). Depart LHR Feb 20 10:40, arrive CHC Feb 21 23:50. Depart AKL Mar 21 15:15, arrive LGW Mar 22 06:25. £1,455 (seat selection included).", id: "flights", cost: 1455, link: "https://www.skyscanner.net/transport/d/lond/2027-02-20/chc/akl/2027-03-21/lond/config/13554-2702201040--31876-1-10501-2702212350%7C9393-2703211515--31876-1-13542-2703220625?adultsv2=1&cabinclass=economy&childrenv2=&ref=home"},
             {date: "Sep 2026", title: "Book Christchurch Airport Hotel", details: "One night, booked for the night of Feb 21 (lands 23:50) - check the booking is for the 21st and that the hotel knows you'll arrive after midnight. Flight arrives too late to safely drive to Tekapo the same night; pick up the campervan the next morning instead. ~£90.", id: "chc-hotel", cost: 90},
-            {date: "Sep 2026", title: "Book Campervan (Mad Campers - Nomad van) - 20% Deposit", details: "28 days, pickup 46B Belfast Road, Belfast, Christchurch. Total cost £2,000; 20% deposit (£400) paid on booking, £1,600 balance due Jan 2027. VAN: NoMAD = LVV Toyota Sienta (2015+), 1 seat, 1.5L automatic, petrol unleaded 91. Outside 4.3m long x 1.7m wide x 2.4m high. Inside: 1.9m standing height, 600 x 700mm lounge, single bed ~1900-2000 x 680mm. Kit: 2-burner LPG cooker, 21L compressor fridge, sink with pressurised water on a 2m hose, 19L fresh / 20L waste water tanks, 10L cassette toilet (self-contained), secondary battery, USB sockets only (no 240V), LED lights, curtains, Bluetooth stereo, alarm. No heater or shower. Included: linen, pillow and duvet; bath towel and tea towel; cutlery and dinnerware; frying pan, saucepan, plate and bowl; can/bottle opener and kitchen utensils; salt, pepper, oil and washing-up liquid; AA roadside assistance; unlimited km. Hire extras (whole-trip max, NZ$): camping chair $15, camping table $40, fleece blanket $20, chilly bin $30, USB fan $10. Return with the same fuel, a full LPG bottle, the toilet emptied and cleaned, the fresh tank empty and a clean interior, or fees apply.", id: "campervan", cost: 400},
+            {date: "Sep 2026", title: "Book Campervan (Mad Campers - Nomad van) - 20% Deposit", details: "28 days, pickup 46B Belfast Road, Belfast, Christchurch. Total cost £2,000; 20% deposit (£400) paid on booking, £1,600 balance due Jan 2027. Insurance: Risk Taker (Mad Campers' basic option) - see the Early Feb van excess cover item. VAN: NoMAD = LVV Toyota Sienta (2015+), 1 seat, 1.5L automatic, petrol unleaded 91. Outside 4.3m long x 1.7m wide x 2.4m high. Inside: 1.9m standing height, 600 x 700mm lounge, single bed ~1900-2000 x 680mm. Kit: 2-burner LPG cooker, 21L compressor fridge, sink with pressurised water on a 2m hose, 19L fresh / 20L waste water tanks, 10L cassette toilet (self-contained), secondary battery, USB sockets only (no 240V), LED lights, curtains, Bluetooth stereo, alarm. No heater or shower. Included: linen, pillow and duvet; bath towel and tea towel; cutlery and dinnerware; frying pan, saucepan, plate and bowl; can/bottle opener and kitchen utensils; salt, pepper, oil and washing-up liquid; AA roadside assistance; unlimited km. Hire extras (whole-trip max, NZ$): camping chair $15, camping table $40, fleece blanket $20, chilly bin $30, USB fan $10. Return with the same fuel, a full LPG bottle, the toilet emptied and cleaned, the fresh tank empty and a clean interior, or fees apply.", id: "campervan", cost: 400},
             {date: "Nov 2026", title: "Book Interislander Ferry", details: "Picton → Wellington, Mar 13, 2027: 1:00pm sailing, arriving 5:30pm. Solo adult + campervan.", id: "ferry", cost: 180},
             {date: "Dec 2026", title: "Book North South Holiday Park, Christchurch (Feb 27)", details: "Powered grass site, 1 night, NZ$56.10 paid. 530 Sawyers Arms Road, Harewood. Free cancellation up to 7 days before arrival. ~8 min from bib collection at 485 Papanui Road (closes 12 noon Sat 27th).", id: "chc-camp", cost: 25},
             {date: "Dec 2026", title: "Book Queenstown Lakeview Holiday Park (Mar 5-7) - Deposit", details: "Hampshire Holiday Parks Queenstown Lakeview, powered site, 3 nights (NZ$225 total). First night paid as deposit: NZ$76.88 (NZ$75 + 2.5% card surcharge). Cancel 15+ days before arrival for a NZ$25 fee; non-refundable within 14 days. Most other nights are freedom camping, DOC campsites (several now need booking - see below) or a turn-up holiday park - see 'Accom' on each day in the itinerary.", id: "queenstown-camp", cost: 33},
@@ -1500,7 +1621,9 @@
             {date: "Early Feb 2027", title: "Book Tasman Holiday Parks Te Anau (Mar 2) - book by Sun 7 Feb", details: "Powered site for the glowworm night - the hot tubs and sauna are for guests only. Hot tub NZ$30 for 45 min (book at reception, 4-9pm); sauna free for guests. Site price isn't published - check the booking page (estimate ~NZ$60).", id: "wellness-teanau", cost: 40, link: "https://book.tasmanholidayparks.com/te-anau/"},
             {date: "Early Feb 2027", title: "Book The Sauna Wānaka (Mar 4) - book by Sun 7 Feb", details: "Evening social session after Roys Peak, 197 Outlet Road. NZ$34. Bookings essential (waitlist if full). Less than 48 hours' notice gets no refund.", id: "wellness-wanaka", cost: 15, link: "https://www.thesaunawanaka.co.nz/schedule"},
             {date: "Early Feb 2027", title: "Book Watershed Floating Sauna, Queenstown (Mar 7) - book by Sun 7 Feb", details: "Shared 75-min session on Lake Wakatipu, St Omer's Wharf, Beach Street. ~NZ$59 (from a listing - check the price). Book once your massage time is set, and go before the massage.", id: "wellness-watershed", cost: 27, link: "https://www.newzealand.com/int/plan/business/queenstown-floating-sauna-cold-plunge-watershed/"},
+            {date: "Early Feb 2027", title: "Buy Van Excess Cover - Tripcover Plan B (or Mad Campers 'You're Good')", details: "You're on Mad Campers' Risk Taker option: you pay up to NZ$5,000 per incident for any van damage, whoever is at fault, plus a NZ$2,500 bond at pickup. First choice: Tripcover Plan B (Allianz NZ) - pays up to NZ$6,000 per claim with no policy excess, open to any nationality, covers single-vehicle accidents, roof, underbody, windscreen and tyres. Before buying, compare with Mad Campers' 'You're Good' price (removes the bond and the NZ$5,000 risk - ask them, it's not on the website). Backups: RentalCover.com (get written confirmation it covers a campervan with a built-in bed), Questor Motorhome Hire Excess (max ~£2,150 a claim). With outside cover you pay Mad Campers first, then claim back with their invoice and damage report. No cover pays if you break the rental terms: gravel/4WD roads, beaches, fords, Skippers Canyon, Ball Hut Road, rollovers. Your esure travel policy doesn't cover this. Cost is an estimate - update once quoted.", id: "van-excess", cost: 150, link: "https://www.tripcover.co.nz/", linkText: "🔗 Tripcover quote", extraLinks: [{url: "https://www.madcampers.co.nz/insurance", text: "🔗 Mad Campers insurance"}, {url: "https://www.rentalcover.com/en-us/motorhome-excess-coverage", text: "🔗 RentalCover (backup)"}, {url: "https://www.questor-insurance.co.uk/insurance-products/motorhome-hire-excess-insurance", text: "🔗 Questor (backup)"}]},
             {date: "Feb 2027", title: "Queenstown Lakeview Balance - auto-charged Fri 19 Feb", details: "Remaining NZ$150 (~NZ$153.75 with the 2.5% card surcharge) for the Mar 5-7 stay. Charged automatically to the card on file 14 days before arrival - Fri 19 Feb, the day before you fly. No action needed - tick once it's gone out.", id: "queenstown-camp-balance", cost: 67},
+            {date: "Feb 2027", title: "Van Pickup (Mon 22 Feb) - Hire Chair + Fleece Blanket, NZ$2,500 Bond", details: "At the Mad Campers desk: hire a camping chair (NZ$15 for the trip) and a fleece blanket (NZ$20 for the trip - the van has no heater). Skip the table and chilly bin. They hold a NZ$2,500 bond on your card (use the Barclaycard; refunded after a clean return) - leave ~NZ$7,500 of room in case of a damage charge. Ask whether toilet chemicals are supplied. Cost = the two hire items (~NZ$35).", id: "van-pickup-extras", cost: 16},
             {date: "Mar 2027", title: "Book Secret Spot Hot Tubs, Rotorua (Sat Mar 20) - book by Sat 13 Mar", details: "Post-Redwoods soak: private cedar hot tub with a cold plunge. NZ$46, solo bookings fine. It's a Saturday, so book about a week ahead (walk-ins only sometimes). A late-morning slot still gets you to Auckland mid-afternoon. Skip if Mar 20 becomes the skydive backup.", id: "wellness-secretspot", cost: 21, link: "https://secretspothottubs.rezdy.com"}
         ];
         
@@ -2066,6 +2189,242 @@
         
         populateCalendar();
         
+        // Prep tab: shopping and packing lists (ticks saved in localStorage as prep-<id>)
+        var prepLists = {
+            shopping: [
+                {title: 'Before you fly (UK)', note: 'Only what you don\'t already own.', items: [
+                    {id: 'shop-esim', text: 'NZ eSIM', note: 'Install before you fly, switch on when you land. Milford Road, Haast Pass and parts of the West Coast have no signal on any network.'},
+                    {id: 'shop-adapters', text: 'NZ/Australia plug adapters x2', note: 'Type I - for hotel and campsite kitchens; the van itself is USB only.'},
+                    {id: 'shop-powerbank', text: 'Power bank (~20,000mAh)', note: 'The van has USB sockets but no 3-pin socket.'},
+                    {id: 'shop-cables', text: 'Spare long USB cables'},
+                    {id: 'shop-towel', text: 'Quick-dry towel', note: 'The van gives you one bath towel - a second for hot pools, plunges and swims.'},
+                    {id: 'shop-sleep', text: 'Eye mask + earplugs', note: 'Sunrise ~6:30-7:30; busy campsites.'},
+                    {id: 'shop-headtorch', text: 'Head torch'},
+                    {id: 'shop-daypack', text: '20-25L daypack', note: 'Only if you don\'t have one - hand luggage, and needed for Tongariro, Roys Peak and Hooker Valley.'},
+                    {id: 'shop-drybags', text: 'Dry bags / packing cubes', note: 'Tiny van - keeps the holdall organised.'},
+                    {id: 'shop-vaseline', text: 'Small tub of Vaseline', note: 'Under 100ml if it goes in hand luggage.'}
+                ]},
+                {title: 'At van pickup (Mon 22 Feb)', note: 'Mad Campers, 46B Belfast Road, Christchurch.', items: [
+                    {id: 'pick-chair', text: 'Hire a camping chair', note: 'NZ$15 for the whole trip.'},
+                    {id: 'pick-blanket', text: 'Hire a fleece blanket', note: 'NZ$20 for the whole trip - no heater; Mt Cook and Tongariro nights can drop to ~3-5°C.'},
+                    {id: 'pick-video', text: 'Video every panel, the roof, windscreen and tyres', note: 'Before you drive off - proof of existing damage.'},
+                    {id: 'pick-levels', text: 'Note the fuel level and check the gas bottle is full', note: 'You return it the same (NZ$40 fee + fuel, NZ$35 gas refill).'},
+                    {id: 'pick-kit', text: 'Check the kitchen kit', note: 'Is there a mug, sharp knife and chopping board? Buy any that are missing.'},
+                    {id: 'pick-toilet', text: 'Ask about toilet chemicals and dump stations', note: 'Return it emptied and cleaned, or it\'s a NZ$300 fee.'}
+                ]},
+                {title: 'Buy in Christchurch (Mon 22 Feb)', note: 'PAK\'nSAVE, Kmart or The Warehouse - before the drive to Tekapo.', items: [
+                    {id: 'buy-water', text: 'Collapsible 10L water container', note: 'The tank is only 19L; Bendigo and the Pinnacles have no drinking water.'},
+                    {id: 'buy-toiletchem', text: 'Toilet chemicals', note: 'Only if not supplied.'},
+                    {id: 'buy-cleaning', text: 'Sponge, scrubber, paper towels, bin bags'},
+                    {id: 'buy-loo', text: 'Toilet roll, wet wipes, hand sanitiser'},
+                    {id: 'buy-pegs', text: 'Pegs + short washing line'},
+                    {id: 'buy-lighter', text: 'Lighter', note: 'Backup for the gas cooker - can\'t fly with a spare.'},
+                    {id: 'buy-kitchen', text: 'Mug, sharp knife, chopping board', note: 'Only if missing from the van.'},
+                    {id: 'buy-bags', text: 'Reusable shopping bag', note: 'NZ supermarkets don\'t give free bags.'},
+                    {id: 'buy-sunscreen', text: 'SPF50 sunscreen', note: 'NZ UV is very strong, even on cloudy days.'},
+                    {id: 'buy-sandfly', text: 'Sandfly repellent', note: '"Goodbye Sandfly" or Bushman - essential for Milford, Haast and the West Coast.'},
+                    {id: 'buy-food', text: 'First food shop', note: 'Oats, peanut butter, tofu, beans, rice, coffee, spices, protein powder. The fridge is only 21L - shop little and often.'},
+                    {id: 'buy-massageball', text: 'Massage ball', note: 'Optional.', optional: true}
+                ]}
+            ],
+            packing: [
+                {title: 'Before you fly', items: [
+                    {id: 'pre-shoes', text: 'Scrub trail shoes clean - no mud or seeds', note: 'NZ biosecurity checks footwear.'},
+                    {id: 'pre-food', text: 'No food in any bag', note: 'Declare anything you\'re unsure about - NZ$400 on-the-spot fine.'},
+                    {id: 'pre-meds', text: 'Medicines + GP letter in hand luggage'},
+                    {id: 'pre-maps', text: 'Offline Google Maps + CamperMate app downloaded'},
+                    {id: 'pre-esim', text: 'eSIM installed', shop: true},
+                    {id: 'pre-offline', text: 'Booking confirmations saved offline'},
+                    {id: 'pre-card', text: 'Barclaycard has room for the NZ$2,500 van bond'}
+                ]},
+                {title: 'Documents & money', items: [
+                    {id: 'doc-passport', text: 'Passport', note: 'Valid at least 3 months past Mar 21.'},
+                    {id: 'doc-nzeta', text: 'NZeTA confirmation'},
+                    {id: 'doc-licence', text: 'UK photocard driving licence'},
+                    {id: 'doc-insurance', text: 'Travel insurance policy + emergency number'},
+                    {id: 'doc-vancover', text: 'Van excess cover policy'},
+                    {id: 'doc-cards', text: 'Monzo (spending) + Barclaycard (van bond)'}
+                ]},
+                {title: 'Tech', items: [
+                    {id: 'tech-phone', text: 'Phone + charger'},
+                    {id: 'tech-watch', text: 'GPS watch + charger'},
+                    {id: 'tech-adapters', text: 'Plug adapters', shop: true},
+                    {id: 'tech-powerbank', text: 'Power bank', shop: true},
+                    {id: 'tech-cables', text: 'USB cables', shop: true},
+                    {id: 'tech-headphones', text: 'Headphones'},
+                    {id: 'tech-headtorch', text: 'Head torch', shop: true}
+                ]},
+                {title: 'Running & race', items: [
+                    {id: 'run-roadshoes', text: 'Road shoes for the half marathon'},
+                    {id: 'run-trailshoes', text: 'Trail shoes'},
+                    {id: 'run-racekit', text: 'Race-day kit'},
+                    {id: 'run-kit', text: 'Running tops + shorts x3'},
+                    {id: 'run-socks', text: 'Running socks'},
+                    {id: 'run-vest', text: 'Running vest / hydration pack'},
+                    {id: 'run-cap', text: 'Cap or visor'},
+                    {id: 'run-fuel', text: 'Gels + electrolyte tabs', note: 'Sealed shop packaging for biosecurity.'},
+                    {id: 'run-vaseline', text: 'Vaseline', shop: true}
+                ]},
+                {title: 'Hiking', items: [
+                    {id: 'hike-daypack', text: '20-25L daypack (also your hand luggage)'},
+                    {id: 'hike-waterproof', text: 'Proper waterproof jacket', note: 'Tongariro and the West Coast.'},
+                    {id: 'hike-fleece', text: 'Fleece / mid layer'},
+                    {id: 'hike-thermals', text: 'Thermal top + leggings', note: 'Double as warm sleepwear.'},
+                    {id: 'hike-beanie', text: 'Beanie + gloves', note: 'Early starts at Mt Cook and Tongariro.'},
+                    {id: 'hike-water', text: '2L+ water bottles or bladder'},
+                    {id: 'hike-poles', text: 'Hiking poles', optional: true}
+                ]},
+                {title: 'Recovery & swimming', items: [
+                    {id: 'rec-swim', text: 'Swimsuits x2'},
+                    {id: 'rec-towel', text: 'Quick-dry towel', shop: true},
+                    {id: 'rec-sliders', text: 'Sliders', note: 'Showers and hot pools.'}
+                ]},
+                {title: 'Sleep', items: [
+                    {id: 'sleep-mask', text: 'Eye mask + earplugs', shop: true}
+                ]},
+                {title: 'Health & toiletries', items: [
+                    {id: 'health-meds', text: 'Prescription medicines + GP letter'},
+                    {id: 'health-firstaid', text: 'Small first-aid kit', note: 'Plasters, painkillers, antihistamine.'},
+                    {id: 'health-sun', text: 'Sunglasses, sun hat, SPF lip balm'},
+                    {id: 'health-toiletries', text: 'Travel-size toiletries + toothbrush', note: 'Buy sunscreen in NZ.'}
+                ]},
+                {title: 'Clothes (~1 week - laundry on the way)', items: [
+                    {id: 'cl-underwear', text: 'Underwear + socks x7'},
+                    {id: 'cl-tees', text: 'T-shirts x3-4'},
+                    {id: 'cl-longsleeve', text: 'Long-sleeve tops x1-2'},
+                    {id: 'cl-shorts', text: 'Shorts x2'},
+                    {id: 'cl-trousers', text: 'Trousers / joggers'},
+                    {id: 'cl-hoodie', text: 'Warm jumper or hoodie'},
+                    {id: 'cl-evening', text: 'One smarter outfit', note: 'Te Puia evening, Wellington.'},
+                    {id: 'cl-flight', text: 'Comfy flight clothes'}
+                ]},
+                {title: 'Bags', items: [
+                    {id: 'bag-holdall', text: '70L soft holdall', note: 'Soft, so it squashes into the van.'},
+                    {id: 'bag-drybags', text: 'Dry bags / packing cubes', shop: true},
+                    {id: 'bag-tote', text: 'Folding tote for shopping'}
+                ]}
+            ]
+        };
+        var prepView = 'shopping';
+
+        function populatePrep() {
+            var content = document.getElementById('prep-content');
+            content.innerHTML = '';
+
+            var sw = document.createElement('div');
+            sw.className = 'prep-switch';
+            [['shopping', '🛒 Shopping'], ['packing', '🧳 Packing']].forEach(function(opt) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = opt[1];
+                if (prepView === opt[0]) btn.className = 'active';
+                btn.addEventListener('click', function() {
+                    prepView = opt[0];
+                    populatePrep();
+                });
+                sw.appendChild(btn);
+            });
+            content.appendChild(sw);
+
+            if (prepView === 'shopping') {
+                var van = document.createElement('details');
+                van.className = 'prep-van';
+                van.innerHTML = '<summary>🚐 What the van includes</summary>' +
+                    '<p><b>NoMAD</b> (Toyota Sienta): 4.3m long, 1.7m wide, 2.4m high. 1.9m standing room, single bed ~1.9-2.0m x 68cm.</p>' +
+                    '<p><b>Included:</b> linen, pillow and duvet; bath towel and tea towel; cutlery and dinnerware; frying pan, saucepan, plate and bowl; utensils and a can/bottle opener; salt, pepper, oil and washing-up liquid. 2-burner gas cooker, 21L fridge, sink with a 2m hose tap, 19L clean / 20L waste water, 10L cassette toilet, USB sockets.</p>' +
+                    '<p><b>Not included:</b> heater, shower, 3-pin socket. Full details on the campervan item in the Booking Checklist.</p>';
+                content.appendChild(van);
+            }
+
+            var sections = prepLists[prepView];
+            sections.forEach(function(section) {
+                var title = document.createElement('div');
+                title.className = 'prep-section-title';
+                var name = document.createElement('span');
+                name.textContent = section.title;
+                var count = document.createElement('span');
+                count.className = 'prep-count';
+                title.appendChild(name);
+                title.appendChild(count);
+                content.appendChild(title);
+
+                if (section.note) {
+                    var sn = document.createElement('div');
+                    sn.className = 'prep-section-note';
+                    sn.textContent = section.note;
+                    content.appendChild(sn);
+                }
+
+                function updateCount() {
+                    var done = section.items.filter(function(item) {
+                        return localStorage.getItem('prep-' + item.id) === 'true';
+                    }).length;
+                    count.textContent = done + ' / ' + section.items.length;
+                }
+
+                section.items.forEach(function(item) {
+                    var row = document.createElement('label');
+                    row.className = 'prep-item';
+                    var box = document.createElement('input');
+                    box.type = 'checkbox';
+                    box.checked = localStorage.getItem('prep-' + item.id) === 'true';
+                    if (box.checked) row.classList.add('done');
+                    box.addEventListener('change', function() {
+                        localStorage.setItem('prep-' + item.id, box.checked ? 'true' : 'false');
+                        row.classList.toggle('done', box.checked);
+                        updateCount();
+                    });
+                    var text = document.createElement('div');
+                    var main = document.createElement('span');
+                    main.className = 'prep-text';
+                    main.textContent = item.text;
+                    text.appendChild(main);
+                    if (item.shop) {
+                        var tag = document.createElement('span');
+                        tag.className = 'prep-tag shop';
+                        tag.textContent = '🛒 buy first';
+                        tag.title = 'On the UK shopping list';
+                        text.appendChild(tag);
+                    }
+                    if (item.optional) {
+                        var opt = document.createElement('span');
+                        opt.className = 'prep-tag';
+                        opt.textContent = 'optional';
+                        text.appendChild(opt);
+                    }
+                    if (item.note) {
+                        var note = document.createElement('span');
+                        note.className = 'prep-note';
+                        note.textContent = item.note;
+                        text.appendChild(note);
+                    }
+                    row.appendChild(box);
+                    row.appendChild(text);
+                    content.appendChild(row);
+                });
+                updateCount();
+            });
+
+            if (prepView === 'packing') {
+                var reset = document.createElement('button');
+                reset.type = 'button';
+                reset.className = 'prep-reset';
+                reset.textContent = '↺ Reset packing ticks (for the flight home)';
+                reset.addEventListener('click', function() {
+                    if (!confirm('Untick everything on the packing list?')) return;
+                    prepLists.packing.forEach(function(section) {
+                        section.items.forEach(function(item) {
+                            localStorage.removeItem('prep-' + item.id);
+                        });
+                    });
+                    populatePrep();
+                });
+                content.appendChild(reset);
+            }
+        }
+
+        populatePrep();
+
         // Tab switching functionality
         document.querySelectorAll('.panel-tab').forEach(function(tab) {
             tab.addEventListener('click', function() {
